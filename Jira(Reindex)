@@ -1,0 +1,22 @@
+#Install Framework Jira
+pip install jira
+
+#Import framework
+from jira import JIRA
+
+# Replace with your Jira instance URL and API token
+JIRA_URL = "https://your-jira-instance.atlassian.net"
+API_TOKEN = "YOUR_API_TOKEN"  # Or use basic_auth=('username', 'password')
+
+jira = JIRA(server=JIRA_URL, token_auth=API_TOKEN)
+
+#Launch Reindex Jira
+try:
+    jira.reindex_with_type(indexing_type="BACKGROUND_PREFERRED")
+    print("Jira reindex initiated (BACKGROUND_PREFERRED).")
+except Exception as e:
+    print(f"Error initiating reindex: {e}")
+
+#Status
+status = jira.reindex_status()
+print(f"Reindex status: {status}")
